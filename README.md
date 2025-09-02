@@ -11,6 +11,31 @@ Developers can use it like any S3 storage service, while behind the scenes all d
 - **PostgreSQL** as the ledger DB for key→CID mapping
 - **TypeScript/Node.js** for Synapse service and API gateway
 
+```
+s3xx/
+├─ package.json
+├─ .env.example
+│
+├─ infra/                          # Infrastructure (docker-compose, quickstart)
+│  ├─ docker-compose.yml
+│  └─ README.md
+│
+├─ synapse-service/                 # MinIO webhook handler + Synapse SDK uploader
+│  ├─ package.json
+│  ├─ tsconfig.json
+│  ├─ Dockerfile
+│  └─ src/
+│     ├─ index.ts                   # Hono app entrypoint (/minio/webhook)
+│     └─ synapse.ts                 # Synapse SDK wrapper
+│
+├─ gateway/                         # Ledger API (Hono on Cloudflare Workers)
+│  ├─ wrangler.toml
+│  ├─ package.json
+│  ├─ tsconfig.json
+│  ├─ schema.sql                    # D1 schema (objects/e2ee_meta/shares)
+   └─ src/
+      └─ index.ts                   # Hono app (internal upsert, /cid, /meta, /share)
+```
 
 ## Flowchart
 
